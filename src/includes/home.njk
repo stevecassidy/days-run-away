@@ -1,0 +1,27 @@
+---
+layout: base.njk
+---
+{% if pagination.pageNumber == 0 and header.image %}
+<figure class="hero">
+  <img src="{{ header.image }}" alt="">
+  {% if header.caption %}<figcaption>{{ header.caption }}</figcaption>{% endif %}
+</figure>
+{% endif %}
+
+<section aria-labelledby="latest-posts">
+  <h1 id="latest-posts">Latest posts</h1>
+  <div class="post-list">
+    {% for post in posts %}
+    {% include "post-card.njk" %}
+    {% endfor %}
+  </div>
+  <nav class="pagination" aria-label="Post pages">
+    {% if pagination.previousPageHref %}
+    <a rel="prev" href="{{ pagination.previousPageHref }}">Newer posts</a>
+    {% endif %}
+    <span>Page {{ pagination.pageNumber + 1 }} of {{ pagination.pages.length }}</span>
+    {% if pagination.nextPageHref %}
+    <a rel="next" href="{{ pagination.nextPageHref }}">Older posts</a>
+    {% endif %}
+  </nav>
+</section>

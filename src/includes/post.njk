@@ -1,0 +1,23 @@
+---
+layout: base.njk
+---
+<article class="post">
+  <header class="post-header">
+    <h1>{{ title }}</h1>
+    <p class="meta">
+      <time datetime="{{ date | dateIso }}">{{ date | dateLong }}</time>
+      {% if categories and categories.length > 0 %}
+      <span aria-hidden="true"> · </span>
+      {% for category in categories %}
+      <span class="category">{{ category }}</span>{% if not loop.last %}, {% endif %}
+      {% endfor %}
+      {% endif %}
+    </p>
+  </header>
+  <div class="prose">
+    {{ content | safe }}
+  </div>
+</article>
+<nav class="post-nav" aria-label="Post navigation">
+  <a href="/year-archive/">All posts by year</a>
+</nav>

@@ -1,0 +1,32 @@
+name: Eleventy site CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Build the site
+        run: npm run build
+      - name: Verify the site
+        run: npm run verify
+      - name: Install SSH key
+        if: github.event_name == 'push'
+        uses: shimataro/ssh-key-action@v2
+        with:
+          key: ${{ secrets.SSH_KEY }}
+          name: id_rsa
+          known_hosts: ${{ secrets.KNOWN_HOSTS }}
+      - name: Deploy to the web server
+        if: github.event_name == 'push'
+        run: rsync -r --delete-after --quiet ${{ github.workspace }}/_site/ steve@stevecassidy.net:webapps/sc_home/
