@@ -1,0 +1,19 @@
+{
+  "name": "days-run-away",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Steve Cassidy's personal blog, built with Eleventy",
+  "scripts": {
+    "build": "eleventy",
+    "start": "eleventy --serve",
+    "verify": "node scripts/verify.mjs"
+  },
+  "dependencies": {
+    "@11ty/eleventy": "3.2.0",
+    "@11ty/eleventy-plugin-rss": "4.0.1"
+  },
+  "engines": {
+    "node": ">=22.15"
+  }
+}

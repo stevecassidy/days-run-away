@@ -1,0 +1,31 @@
+{
+  "title": "Steve Cassidy: Academic Blog",
+  "shortTitle": "The Days Run Away...",
+  "description": "The Days Run Away...",
+  "url": "https://stevecassidy.net",
+  "baseUrl": "/",
+  "locale": "en-AU",
+  "timezone": "Australia/Sydney",
+  "postsPerPage": 5,
+  "author": {
+    "name": "Steve Cassidy",
+    "avatar": "/assets/portfolio.png",
+    "bio": "School of Computing, Macquarie University",
+    "location": "Sydney, Australia",
+    "email": "steve.cassidy@mq.edu.au",
+    "links": [
+      {
+        "label": "Computing @ MQ",
+        "url": "https://www.mq.edu.au/faculty-of-science-and-engineering/departments-and-schools/school-of-computing"
+      },
+      {
+        "label": "Google Scholar",
+        "url": "https://scholar.google.com/citations?user=uUa7GZsAAAAJ"
+      },
+      {
+        "label": "Macquarie Profile",
+        "url": "https://researchers.mq.edu.au/en/persons/steve-cassidy"
+      }
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+---
+layout: home.njk
+pagination:
+  data: collections.posts
+  size: 5
+  alias: posts
+eleventyComputed:
+  permalink: '{% if pagination.pageNumber > 0 %}/page{{ pagination.pageNumber + 1 }}/{% else %}/{% endif %}'
+header:
+  image: /assets/images/header-flower.jpg
+  caption: 'Photo credit: Steve Cassidy'
+---

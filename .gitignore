@@ -1,4 +1,7 @@
-_site
+node_modules/
+_site/
+.eleventy-cache/
 .sass-cache
 .jekyll-metadata
 .jekyll-cache
+.DS_Store
